@@ -11,12 +11,26 @@ SECRET_KEY = "your-secret-key"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+from passlib.context import CryptContext
+
+# This exact configuration fixes the bcrypt compatibility issue
+pwd_context = CryptContext(
+    schemes=["bcrypt"],
+    deprecated="auto",
+    bcrypt__rounds=12
+)
+
+def hash_password(password: str) -> str:
+    return pwd_context.hash(password[2000])  # Truncate to 2000 bytes to prevent bcrypt error
+
+def verify_password(plain: str, hashed: str) -> bool:
+    return pwd_context.verify(plain[2000], hashed)
 
 
 def hash_password(password: str) -> str:
+    # Truncate to 2000 bytes to prevent bcrypt error
+    password = password[:2000]
     return pwd_context.hash(password)
-
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     return pwd_context.verify(plain_password, hashed_password)

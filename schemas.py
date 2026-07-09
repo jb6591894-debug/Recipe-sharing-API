@@ -1,15 +1,18 @@
-from pydantic import BaseModel, EmailStr
-from typing import Optional
 from datetime import datetime
+from typing import Optional
+
+from pydantic import BaseModel, EmailStr, Field
 
 class UserCreate(BaseModel):
+    username: str
     email: EmailStr
-    password: str
+    password: str = Field(..., max_length=2000)
+    # max_length=2000 means Pydantic rejects anything longer
+    # before it even reaches bcrypt
 
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
-
 
 class UserOut(BaseModel):
     id: int
@@ -17,15 +20,13 @@ class UserOut(BaseModel):
     created_at: datetime
 
     class Config:
-        orm_mode = True
-
+        from_attributes = True
 
 class RecipeCreate(BaseModel):
     title: str
     description: Optional[str] = None
     ingredients: str
     instructions: str
-
 
 class RecipeOut(BaseModel):
     id: int
@@ -38,15 +39,13 @@ class RecipeOut(BaseModel):
     owner_id: int
 
     class Config:
-        orm_mode = True
-
+        from_attributes = True
 
 class ReviewCreate(BaseModel):
     rating: int
     comment: Optional[str] = None
     user_id: int
     recipe_id: int
-
 
 class ReviewOut(BaseModel):
     id: int
@@ -58,4 +57,4 @@ class ReviewOut(BaseModel):
     recipe_id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
