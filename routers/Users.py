@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 import models, schemas, auth
 
-router = APIRouter()
+router = APIRouter(prefix="/users", tags=["Authentication"])
 
 @router.post("/users/", response_model=schemas.UserOut)
 def createuser(user: schemas.UserCreate, db: Session = Depends(get_db)):

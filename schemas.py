@@ -42,19 +42,16 @@ class RecipeOut(BaseModel):
         from_attributes = True
 
 class ReviewCreate(BaseModel):
-    rating: int
-    comment: Optional[str] = None
-    user_id: int
-    recipe_id: int
+    comment: str
+    rating: float  # between 1.0 and 5.0
 
 class ReviewOut(BaseModel):
     id: int
-    rating: int
-    comment: Optional[str] = None
-    created_at: datetime
-    updated_at: Optional[datetime] = None
-    user_id: int
+    comment: str
+    rating: float
     recipe_id: int
+    user_id: int
+    created_at: datetime
 
     class Config:
         from_attributes = True

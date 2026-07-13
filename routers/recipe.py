@@ -5,7 +5,7 @@ from database import get_db
 import models, schemas
 from auth import get_current_user
 
-router = APIRouter()
+router = APIRouter(prefix="/recipes", tags=["Recipes"])
 
 @router.post("/recipes/", response_model=schemas.RecipeOut)
 def create_recipe(recipe: schemas.RecipeCreate, db: Session = Depends(get_db), current_user: models.User = Depends(get_current_user)):
