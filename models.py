@@ -1,46 +1,70 @@
-from sqlalchemy import Column, Integer, String, Text, ForeignKey, DateTime
-from sqlalchemy.orm import relationship
-from sqlalchemy.sql import func
+from datetime import datetime
+from sqlalchemy import Boolean, Column, DateTime, Float, Integer, JSON, String, Text
 from database import Base
 
-class User(Base):
-    __tablename__ = "users"
 
-    id = Column(Integer, primary_key=True, index=True)
-    username = Column(String(50), unique=True, nullable=False)
-    email = Column(String(100), unique=True, nullable=False)
-    password_hash = Column(String(128), nullable=False)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
+class Brand(Base):
+    __tablename__ = "brands"
+    id = Column(Integer, primary_key=True)
+    name = Column(String, unique=True, nullable=False)
+    logo = Column(String, nullable=True)
+    description = Column(Text, nullable=True)
 
-    recipes = relationship("Recipe", back_populates="owner")
-    reviews = relationship("Review", back_populates="user")
 
-    class Recipe(Base):
-        __tablename__ = "recipes"
+class Vehicle(Base):
+    __tablename__ = "vehicles"
+    id = Column(Integer, primary_key=True)
+    brand = Column(String, nullable=False)
+    model = Column(String, nullable=False)
+    year = Column(Integer, nullable=True)
+    trim = Column(String, nullable=True)
+    category = Column(String, nullable=True)
+    powertrain = Column(String, nullable=True)
+    price = Column(Float, nullable=True)
+    currency = Column(String, default="GHS")
+    availability = Column(String, default="available")
+    featured = Column(Boolean, default=False)
+    image = Column(String, nullable=True)
+    images = Column(JSON, default=list)
+    description = Column(Text, nullable=True)
+    specifications = Column(JSON, default=dict)
+    created_at = Column(DateTime, default=datetime.utcnow)
 
-        id = Column(Integer, primary_key=True, index=True)
-        title = Column(String(100), nullable=False)
-        description = Column(Text, nullable=True)
-        ingredients = Column(Text, nullable=False)
-        instructions = Column(Text, nullable=False)
-        created_at = Column(DateTime(timezone=True), server_default=func.now())
-        updated_at = Column(DateTime(timezone=True), onupdate=func.now())
-        owner_id = Column(Integer, ForeignKey("users.id"), nullable=False)
 
-        owner = relationship("User", back_populates="recipes")
-        reviews = relationship("Review", back_populates="recipe", cascade="all, delete")
+class Enquiry(Base):
+    __tablename__ = "enquiries"
+    id = Column(Integer, primary_key=True)
+    reference = Column(String, unique=True, nullable=False)
+    enquiry_type = Column(String, nullable=False)
+    full_name = Column(String, nullable=False)
+    phone = Column(String, nullable=False)
+    email = Column(String, nullable=True)
+    whatsapp = Column(String, nullable=True)
+    country = Column(String, nullable=True)
+    city = Column(String, nullable=True)
+    brand = Column(String, nullable=True)
+    model = Column(String, nullable=True)
+    year = Column(String, nullable=True)
+    trim = Column(String, nullable=True)
+    quantity = Column(Integer, default=1)
+    preferred_contact = Column(String, nullable=True)
+    price_preference = Column(String, nullable=True)
+    colour = Column(String, nullable=True)
+    condition = Column(String, nullable=True)
+    message = Column(Text, nullable=True)
+    status = Column(String, default="pending")
+    created_at = Column(DateTime, default=datetime.utcnow)
 
-    class Review(Base):
-        __tablename__ = "reviews"
 
-        id = Column(Integer, primary_key=True, index=True)
-        rating = Column(Integer, nullable=False)
-        comment = Column(Text, nullable=True)
-        created_at = Column(DateTime(timezone=True), server_default=func.now())
-        updated_at = Column(DateTime(timezone=True), onupdate=func.now())
-        user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-        recipe_id = Column(Integer, ForeignKey("recipes.id"), nullable=False)
+class Admin(Base):
+    __tablename__ = "admins"
+    id = Column(Integer, primary_key=True)
+    username = Column(String, unique=True, nullable=False)
+    password_hash = Column(String, nullable=False)
+    role = Column(String, default="admin")
 
-        user = relationship("User", back_populates="reviews")
-        recipe = relationship("Recipe", back_populates="reviews")
+
+class Setting(Base):
+    __tablename__ = "settings"
+    key = Column(String, primary_key=True)
+    value = Column(Text, nullable=True)

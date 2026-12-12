@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ company_name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ company_description }}{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="{{ company_name }} home">
+        <img class="brand-logo" src="/static/images/990-bemond-autos-logo-cropped.jpg" alt="{{ company_name }} logo">
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/vehicles">Vehicles</a>
+        <a href="/vehicles?powertrain=Electric">Electric</a>
+        <a href="/vehicles?powertrain=Hybrid">Hybrid</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a class="nav-cta" href="/request">Place an Order</a>
+      </nav>
+    </div>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  {% if whatsapp %}
+  <a class="whatsapp-float" href="https://wa.me/{{ whatsapp|replace('+','')|replace(' ','')|replace('-','') }}" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">WhatsApp</a>
+  {% endif %}
+  <footer>
+    <div class="container footer-grid">
+      <div><div class="brand footer-brand"><img class="brand-logo footer-logo" src="/static/images/990-bemond-autos-logo-cropped.jpg" alt="{{ company_name }} logo"></div><p>{{ company_tagline }}</p></div>
+      <div><h3>Showroom</h3><a href="/vehicles">All Vehicles</a><a href="/vehicles?powertrain=Electric">Electric Vehicles</a><a href="/vehicles?powertrain=Hybrid">Hybrid Vehicles</a></div>
+      <div><h3>Support</h3><a href="/request">Request a Vehicle</a><a href="/contact">Contact Us</a><a href="/admin/login">Staff Login</a></div>
+      <div><h3>Contact</h3><p>{{ address }}</p>{% for phone_number in phone_numbers %}<a href="tel:{{ phone_number|replace(' ','')|replace('-','')|replace('(','')|replace(')','') }}">{{ phone_number }}</a>{% endfor %}{% if company_email %}<a href="mailto:{{ company_email }}">{{ company_email }}</a>{% endif %}</div>
+    </div>
+  </footer>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}{{ vehicle.brand }} {{ vehicle.model }} | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="detail-section">
+  <div class="container detail-grid">
+    <div class="detail-gallery">
+      {% if vehicle.image %}
+      <img id="mainVehicleImage" src="{{ vehicle.image }}" alt="{{ vehicle.brand }} {{ vehicle.model }}">
+      {% else %}
+      <div class="detail-placeholder">Vehicle image pending</div>
+      {% endif %}
+
+      {% if vehicle.images %}
+      <div class="thumb-grid" role="group" aria-label="Vehicle photo views">
+        {% for image in vehicle.images %}
+          {% set image_src = image.get('src') if image is mapping else image %}
+          {% set image_view = image.get('view', 'Vehicle view') if image is mapping else 'Vehicle view' %}
+          {% set image_alt = image.get('alt', vehicle.brand ~ ' ' ~ vehicle.model ~ ' view') if image is mapping else vehicle.brand ~ ' ' ~ vehicle.model ~ ' view' %}
+          {% set image_source = image.get('source', '') if image is mapping else '' %}
+          {% set image_credit = image.get('credit', '') if image is mapping else '' %}
+          {% set image_license = image.get('license', '') if image is mapping else '' %}
+          {% set image_license_url = image.get('license_url', '') if image is mapping else '' %}
+        <button
+          class="thumb"
+          type="button"
+          data-image="{{ image_src }}"
+          data-alt="{{ image_alt }}"
+          data-view="{{ image_view }}"
+          data-source="{{ image_source }}"
+          data-credit="{{ image_credit }}"
+          data-license="{{ image_license }}"
+          data-license-url="{{ image_license_url }}"
+          aria-label="Show {{ image_view }}"
+          aria-pressed="false">
+          <img src="{{ image_src }}" alt="" loading="lazy">
+          <span>{{ image_view }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% set gallery_status = namespace(has_interior=false) %}
+      {% for image in vehicle.images or [] %}
+        {% if image is mapping and image.get('kind') == 'interior' %}
+          {% set gallery_status.has_interior = true %}
+        {% endif %}
+      {% endfor %}
+      {% if not gallery_status.has_interior %}
+      <p class="gallery-unavailable">No verified, licensed interior photo is currently available for this vehicle.</p>
+      {% endif %}
+
+      <p id="galleryCaption" class="gallery-caption" aria-live="polite">Select a photo view to preview it.</p>
+      <p id="photoCredit" class="photo-credit" {% if not vehicle.specifications.get('Image source') or vehicle.specifications.get('Image license') == 'CC0 1.0' %}hidden{% endif %}>
+        Photo:
+        <a id="photoCreditSource" href="{{ vehicle.specifications.get('Image source', '') }}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+        · <span id="photoCreditAttribution">{{ vehicle.specifications.get('Image attribution', '') }}</span>
+        · <a id="photoCreditLicense" href="{{ vehicle.specifications.get('Image license URL', '') }}" target="_blank" rel="noopener noreferrer">{{ vehicle.specifications.get('Image license', '') }}</a>
+      </p>
+    </div>
+
+    <div class="detail-summary">
+      <p class="eyebrow">{{ vehicle.brand }}</p>
+      <h1>{{ vehicle.model }}{% if vehicle.trim %} <span>{{ vehicle.trim }}</span>{% endif %}</h1>
+      <p class="detail-meta">{{ vehicle.year or 'Year not specified' }} · {{ vehicle.category or 'Category not specified' }} · {{ vehicle.powertrain or 'Powertrain not specified' }}</p>
+      {% set highlights = vehicle_highlights(vehicle) %}
+      {% if highlights %}
+      <ul class="vehicle-highlights detail-highlights">
+        {% for label, value in highlights %}
+        <li><span>{{ label }}</span><strong>{{ value }}</strong></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <p class="detail-price">{% if vehicle.price %}{{ currency }} {{ "{:,.0f}".format(vehicle.price) }}{% else %}Contact for Price{% endif %}</p>
+      <span class="status status-{{ vehicle.availability|lower|replace(' ','-') }}">{{ vehicle.availability|replace('_',' ')|title }}</span>
+      <p>{{ vehicle.description or 'Detailed vehicle description not published yet.' }}</p>
+      <div class="detail-actions">
+        <a class="btn btn-primary" href="/contact?vehicle={{ vehicle.brand }} {{ vehicle.model }}">Enquire Now</a>
+        {% if whatsapp %}<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/{{ whatsapp|replace('+','')|replace(' ','')|replace('-','') }}?text={{ ('Hello, I am interested in the ' ~ vehicle.brand ~ ' ' ~ vehicle.model ~ ' (' ~ (vehicle.year|string) ~ ').')|urlencode }}">WhatsApp Enquiry</a>{% endif %}
+        <a class="btn btn-soft" href="/request?vehicle={{ vehicle.brand }} {{ vehicle.model }}">Place an Order</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section specs-section">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">Technical information</p><h2>Specifications</h2></div>
+    </div>
+    <p class="spec-note">Specifications are for the China-market trim or range of trims stated below. CLTC and WLTC range figures use different test cycles; real-world range varies. Confirm the exact trim, local-market equipment, and availability with the dealership.</p>
+    {% if vehicle.specifications %}
+    <div class="spec-table">
+      {% for key, value in vehicle.specifications.items() %}
+        {% if key|lower not in ['image source','image attribution','image license','image license url'] %}
+      <div>
+        <span>{{ key|replace('_',' ')|title }}</span>
+        <strong>{% if key|lower == 'source' and value %}<a class="spec-source-link" href="{{ value }}" target="_blank" rel="noopener noreferrer">View specification source</a>{% else %}{{ value if value else 'Not specified' }}{% endif %}</strong>
+      </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state"><p>Verified specifications have not been published for this vehicle.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+{% if similar %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow">You may also like</p><h2>Similar vehicles</h2></div></div>
+    <div class="vehicle-grid">{% for vehicle in similar %}{% include "partials/vehicle_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

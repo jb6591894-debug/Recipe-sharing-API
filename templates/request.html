@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Request a Vehicle | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Personal sourcing</p><h1>Request a vehicle</h1></div></section>
+<section class="section"><div class="container form-layout">
+  <div class="form-intro"><p class="eyebrow">Can't find the car you're looking for?</p><h2>We can help source it.</h2><p>Enter any brand or model. A member of our team will review your requirements and contact you.</p></div>
+  <form class="customer-form" action="/api/enquiries" method="post" enctype="application/x-www-form-urlencoded">
+    <input type="hidden" name="enquiry_type" value="request">
+    <div class="form-grid">
+      <label>Full name *<input name="full_name" required></label>
+      <label>Phone number *<input name="phone" required></label>
+      <label>Email address<input type="email" name="email"></label>
+      <label>WhatsApp number<input name="whatsapp"></label>
+      <label>Country<input name="country" value="Ghana"></label>
+      <label>City<input name="city"></label>
+      <label>Vehicle brand *<input name="brand" required placeholder="Any brand"></label>
+      <label>Vehicle model *<input name="model" required placeholder="Any model"></label>
+      <label>Preferred year<input name="year"></label>
+      <label>Preferred trim / edition<input name="trim"></label>
+      <label>Vehicle preference<select name="condition"><option>New</option><option>Used</option><option>Any</option></select></label>
+      <label>Preferred colour<input name="colour"></label>
+      <label>Estimated budget ({{ currency }})<input name="budget"></label>
+      <label>Preferred contact<select name="preferred_contact"><option>Phone</option><option>WhatsApp</option><option>Email</option></select></label>
+    </div>
+    <label>Additional specifications or requirements<textarea name="message" rows="5"></textarea></label>
+    <button class="btn btn-primary" type="submit">Submit Vehicle Request</button>
+  </form>
+</div></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}About Us | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Our dealership</p><h1>Driven by trust.</h1></div></section>
+<section class="section"><div class="container about-grid">
+  <div class="about-visual"><span>YOUR NEXT<br>DRIVE</span></div>
+  <div><p class="eyebrow">About {{ company_name }}</p><h2>A better way to find your vehicle.</h2><p>{{ company_description }}</p><p>We help customers compare available models, request accurate specifications and speak directly with our vehicle specialists.</p><div class="hero-actions"><a class="btn btn-primary" href="/vehicles">Explore Inventory</a><a class="btn btn-soft" href="/contact">Meet the Team</a></div></div>
+</div></section>
+{% endblock %}

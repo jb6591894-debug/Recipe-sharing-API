@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Contact Us | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Talk to our team</p><h1>Contact us</h1></div></section>
+<section class="section"><div class="container contact-grid">
+  <div class="contact-info">
+    <h2>We are ready to help</h2>
+    {% if address %}<div class="contact-item"><span>Address</span><strong>{{ address }}</strong></div>{% endif %}
+    {% if phone_numbers %}<div class="contact-item"><span>Phone</span>{% for phone_number in phone_numbers %}<strong><a href="tel:{{ phone_number|replace(' ','')|replace('-','')|replace('(','')|replace(')','') }}">{{ phone_number }}</a></strong>{% endfor %}</div>{% endif %}
+    {% if whatsapp %}<div class="contact-item"><span>WhatsApp</span><strong><a href="https://wa.me/{{ whatsapp|replace('+','')|replace(' ','')|replace('-','') }}" target="_blank">{{ whatsapp }}</a></strong></div>{% endif %}
+    {% if company_email %}<div class="contact-item"><span>Email</span><strong><a href="mailto:{{ company_email }}">{{ company_email }}</a></strong></div>{% endif %}
+    <div class="contact-item"><span>Opening hours</span><strong>{{ opening_hours }}</strong></div>
+    {% if maps_url %}<a class="btn btn-soft" target="_blank" href="{{ maps_url }}">Open in Google Maps</a>{% endif %}
+  </div>
+  <form class="customer-form" action="/api/enquiries" method="post">
+    <input type="hidden" name="enquiry_type" value="contact">
+    <h2>Send a message</h2>
+    <div class="form-grid">
+      <label>Full name *<input name="full_name" required></label>
+      <label>Phone number *<input name="phone" required></label>
+      <label>Email address<input type="email" name="email"></label>
+      <label>Preferred contact<select name="preferred_contact"><option>Phone</option><option>WhatsApp</option><option>Email</option></select></label>
+    </div>
+    <label>How can we help?<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn btn-primary" type="submit">Send Enquiry</button>
+  </form>
+</div></section>
+{% endblock %}

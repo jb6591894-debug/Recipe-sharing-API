@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Vehicles | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">The showroom</p><h1>Explore vehicles</h1></div></section>
+<section class="section inventory-section">
+  <div class="container">
+    <form class="filters" action="/vehicles" method="get">
+      <input name="q" value="{{ selected.q or '' }}" placeholder="Search brand or model">
+      <select name="brand"><option value="">All brands</option>{% for brand in brands %}<option {% if selected.brand==brand.name %}selected{% endif %}>{{ brand.name }}</option>{% endfor %}</select>
+      <select name="powertrain"><option value="">All powertrains</option>{% for value in ['Electric','Hybrid','Petrol','Diesel'] %}<option {% if selected.powertrain==value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+      <select name="category"><option value="">All types</option>{% for value in ['SUV','Sedan','Pickup','Commercial','Hatchback','Coupe'] %}<option {% if selected.category==value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+      <select name="availability"><option value="">Any availability</option>{% for value in ['available','reserved','sold','on request'] %}<option value="{{ value }}" {% if selected.availability==value %}selected{% endif %}>{{ value|title }}</option>{% endfor %}</select>
+      <button class="btn btn-dark" type="submit">Apply Filters</button>
+    </form>
+    <p class="results-count">{{ vehicles|length }} vehicle{{ 's' if vehicles|length != 1 else '' }} found</p>
+    {% if vehicles %}
+    <div class="vehicle-grid">{% for vehicle in vehicles %}{% include "partials/vehicle_card.html" %}{% endfor %}</div>
+    {% else %}
+    <div class="empty-state"><h3>No vehicles match these filters</h3><p>Try clearing your filters or submit a custom vehicle request.</p><a class="btn btn-primary" href="/request">Request a Vehicle</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

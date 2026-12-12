@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Submission received | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="thank-you"><div class="container"><div class="thank-card"><span class="success-icon">✓</span><p class="eyebrow">Submission received</p><h1>Thank you.</h1><p>Your details have been securely saved. Please keep this reference for your records.</p><strong class="reference">{{ reference }}</strong><div class="hero-actions"><a class="btn btn-primary" href="/vehicles">Browse Vehicles</a><a class="btn btn-soft" href="/">Return Home</a></div></div></div></section>
+{% endblock %}
