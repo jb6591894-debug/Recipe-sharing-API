@@ -126,3 +126,31 @@ footer{background:#c51f2b;color:#ffffff}
 .vehicle-highlights span{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .vehicle-highlights strong{display:block;margin-top:3px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
 .detail-highlights{margin-top:22px}
+
+.admin-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.admin-summary-card{display:flex;flex-direction:column;min-height:128px;padding:22px;background:#fff;border:1px solid var(--line);border-top:4px solid #c51f2b}
+.admin-summary-card span{color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.admin-summary-card strong{margin:10px 0 4px;font-family:"Oswald";font-size:34px;text-transform:uppercase}
+.admin-summary-card small{color:var(--muted);line-height:1.4}
+.admin-summary-card:hover{border-color:#c51f2b;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.admin-heading{gap:24px}
+.admin-toolbar{display:grid;grid-template-columns:auto minmax(220px,320px);align-items:center;gap:8px}
+.admin-toolbar-wide{grid-template-columns:auto minmax(220px,320px) auto minmax(130px,180px)}
+.admin-toolbar label{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}
+.admin-toolbar input,.admin-toolbar select{width:100%;min-height:42px;border:1px solid var(--line);padding:9px 11px;font:inherit}
+.admin-table-meta{display:flex;justify-content:flex-end;margin:-8px 0 10px;color:var(--muted);font-size:12px}
+.admin-form summary{display:flex;align-items:center;gap:8px}
+.admin-form summary::before{content:"+";font-size:18px;color:#c51f2b}
+.admin-form[open] summary::before{content:"−"}
+.admin-sidebar nav a.active{color:#ff737b}
+@media(max-width:900px){
+  .admin-summary-grid{grid-template-columns:1fr 1fr}
+  .admin-heading{align-items:flex-start;flex-direction:column}
+  .admin-toolbar,.admin-toolbar-wide{width:100%;grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .admin-summary-grid{grid-template-columns:1fr}
+  .admin-summary-card{min-height:110px}
+  .admin-header{gap:16px;flex-direction:column}
+  .admin-header .btn{width:100%}
+}

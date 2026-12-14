@@ -223,14 +223,16 @@ def public_context(db: Session, request: Request) -> dict:
     }
 
 
-def current_admin(request: Request):
+def current_admin(request: Request, db: Session = Depends(get_db)):
     token = request.cookies.get("admin_session")
     if not token:
         raise HTTPException(status_code=401)
     try:
-        signer.unsign(token.encode(), max_age=60 * 60 * 8)
+        username = signer.unsign(token.encode(), max_age=60 * 60 * 8).decode()
+        if db.query(Admin).filter(Admin.username == username).first() is None:
+            raise HTTPException(status_code=401)
         return True
-    except BadSignature:
+    except (BadSignature, UnicodeDecodeError):
         raise HTTPException(status_code=401)
 
 
@@ -417,9 +419,15 @@ def admin_logout():
 @app.get("/admin", response_class=HTMLResponse)
 def admin_dashboard(request: Request, db: Session = Depends(get_db), authorized=Depends(current_admin)):
     ctx = public_context(db, request)
+    vehicles = db.query(Vehicle).order_by(Vehicle.created_at.desc()).all()
+    enquiries = db.query(Enquiry).order_by(Enquiry.created_at.desc()).all()
     ctx.update({
-        "vehicles": db.query(Vehicle).order_by(Vehicle.created_at.desc()).all(),
-        "enquiries": db.query(Enquiry).order_by(Enquiry.created_at.desc()).all(),
+        "vehicles": vehicles,
+        "enquiries": enquiries,
+        "vehicle_count": len(vehicles),
+        "available_vehicle_count": sum(vehicle.availability == "available" for vehicle in vehicles),
+        "enquiry_count": len(enquiries),
+        "pending_enquiry_count": sum(enquiry.status == "pending" for enquiry in enquiries),
         "brands": db.query(Brand).order_by(Brand.name).all(),
     })
     return templates.TemplateResponse("admin/dashboard.html", ctx)
@@ -446,8 +454,10 @@ async def admin_vehicle(
 ):
     try:
         spec_data = json.loads(specifications or "{}")
-    except json.JSONDecodeError:
-        spec_data = {}
+    except json.JSONDecodeError as exc:
+        raise HTTPException(status_code=400, detail="Specifications must be valid JSON.") from exc
+    if not isinstance(spec_data, dict):
+        raise HTTPException(status_code=400, detail="Specifications must be a JSON object.")
     if vehicle_id:
         row = db.query(Vehicle).filter(Vehicle.id == vehicle_id).first()
         if not row:
