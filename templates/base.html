@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=zeekr-cover-user">
 </head>
 <body>
   <header class="site-header">
@@ -22,6 +22,7 @@
         <a href="/vehicles">Vehicles</a>
         <a href="/vehicles?powertrain=Electric">Electric</a>
         <a href="/vehicles?powertrain=Hybrid">Hybrid</a>
+        <a href="/compare">Compare</a>
         <a href="/about">About</a>
         <a href="/contact">Contact</a>
         <a class="nav-cta" href="/request">Place an Order</a>
@@ -35,7 +36,7 @@
   <footer>
     <div class="container footer-grid">
       <div><div class="brand footer-brand"><img class="brand-logo footer-logo" src="/static/images/990-bemond-autos-logo-cropped.jpg" alt="{{ company_name }} logo"></div><p>{{ company_tagline }}</p></div>
-      <div><h3>Showroom</h3><a href="/vehicles">All Vehicles</a><a href="/vehicles?powertrain=Electric">Electric Vehicles</a><a href="/vehicles?powertrain=Hybrid">Hybrid Vehicles</a></div>
+      <div><h3>Showroom</h3><a href="/vehicles">All Vehicles</a><a href="/vehicles?powertrain=Electric">Electric Vehicles</a><a href="/vehicles?powertrain=Hybrid">Hybrid Vehicles</a><a href="/compare">Compare Vehicles</a></div>
       <div><h3>Support</h3><a href="/request">Request a Vehicle</a><a href="/contact">Contact Us</a><a href="/admin/login">Staff Login</a></div>
       <div><h3>Contact</h3><p>{{ address }}</p>{% for phone_number in phone_numbers %}<a href="tel:{{ phone_number|replace(' ','')|replace('-','')|replace('(','')|replace(')','') }}">{{ phone_number }}</a>{% endfor %}{% if company_email %}<a href="mailto:{{ company_email }}">{{ company_email }}</a>{% endif %}</div>
     </div>

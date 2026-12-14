@@ -18,23 +18,25 @@ document.addEventListener("DOMContentLoaded", () => {
       const caption = document.getElementById("galleryCaption");
       if (caption) caption.textContent = button.dataset.view || "Vehicle view";
 
-      const credit = document.getElementById("photoCredit");
-      const source = document.getElementById("photoCreditSource");
-      const attribution = document.getElementById("photoCreditAttribution");
-      const license = document.getElementById("photoCreditLicense");
-      if (credit && source && attribution && license) {
-        credit.hidden = !button.dataset.source || button.dataset.license === "CC0 1.0";
-        if (button.dataset.source) {
-          source.href = button.dataset.source;
-          attribution.textContent = button.dataset.credit || "";
-          license.href = button.dataset.licenseUrl || "";
-          license.textContent = button.dataset.license || "";
-        }
-      }
-
       document.querySelectorAll(".thumb[data-image]").forEach((thumbnail) => {
         thumbnail.setAttribute("aria-pressed", String(thumbnail === button));
       });
+    });
+  });
+
+  const comparisonCheckboxes = document.querySelectorAll("[data-comparison-checkbox]");
+  const comparisonNotice = document.getElementById("comparisonNotice");
+  comparisonCheckboxes.forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      const checked = [...comparisonCheckboxes].filter((item) => item.checked);
+      if (checked.length > 3) {
+        checkbox.checked = false;
+        if (comparisonNotice) {
+          comparisonNotice.textContent = "Select up to three vehicles to compare.";
+        }
+      } else if (comparisonNotice) {
+        comparisonNotice.textContent = "";
+      }
     });
   });
 });

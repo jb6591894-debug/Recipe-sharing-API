@@ -256,6 +256,155 @@ STARTER_VEHICLES = [
             "Source": "https://data.carnewschina.com/database/deepal/deepal-s07/2025/520km-190kw-0-26512",
         },
     },
+    {
+        "brand": "BYD",
+        "model": "Seal",
+        "year": 2024,
+        "trim": "Excellence",
+        "category": "Sedan",
+        "powertrain": "Electric",
+        "availability": "available",
+        "description": (
+            "2024 BYD Seal Excellence rear-wheel-drive sedan. Confirm local-market "
+            "trim naming and equipment before ordering."
+        ),
+        "specifications": {
+            "Body style / doors": "Sedan / 4 doors",
+            "Seating / layout": "5 / 2+3",
+            "Motor / drive": "Single rear permanent-magnet synchronous motor; rear-wheel drive",
+            "Peak motor power / torque": "230 kW (308 hp) / 360 Nm",
+            "Battery": "82.5 kWh Blade Battery",
+            "CLTC range": "650 km",
+            "Acceleration / maximum speed": "0-100 km/h in 5.9 seconds / 180 km/h",
+            "Dimensions (L x W x H)": "4,800 x 1,875 x 1,460 mm",
+            "Wheelbase": "2,920 mm",
+            "Specification basis": "2024 China-market Excellence trim; verify imported-market specification",
+        },
+    },
+    {
+        "brand": "Zeekr",
+        "model": "7X",
+        "year": 2025,
+        "trim": "Long Range",
+        "category": "SUV",
+        "powertrain": "Electric",
+        "availability": "available",
+        "description": (
+            "2025 Zeekr 7X Long Range SUV. Battery, range and equipment vary by "
+            "market; confirm the exact local specification."
+        ),
+        "specifications": {
+            "Body style / doors": "SUV / 5 doors",
+            "Seating / layout": "5 / 2+3",
+            "Motor / drive": "Single rear permanent-magnet synchronous motor; rear-wheel drive",
+            "Peak motor power / torque": "310 kW (416 hp) / 440 Nm",
+            "Battery": "75 kWh LFP",
+            "CLTC range": "605 km",
+            "Acceleration / maximum speed": "0-100 km/h in 6.0 seconds / 210 km/h",
+            "Dimensions (L x W x H)": "4,825 x 1,930 x 1,656 mm",
+            "Wheelbase": "2,925 mm",
+            "Specification basis": "2025 China-market Long Range trim; verify imported-market specification",
+        },
+    },
+    {
+        "brand": "Toyota",
+        "model": "Corolla Cross",
+        "year": 2024,
+        "trim": "1.8 Hybrid",
+        "category": "SUV",
+        "powertrain": "Hybrid",
+        "availability": "available",
+        "description": (
+            "2024 Toyota Corolla Cross 1.8 Hybrid. The exact hybrid system and "
+            "equipment can differ between markets."
+        ),
+        "specifications": {
+            "Body style / doors": "SUV / 5 doors",
+            "Seating / layout": "5 / 2+3",
+            "Powertrain": "1.8-litre petrol hybrid; front-wheel drive",
+            "Petrol engine": "1.8-litre four-cylinder",
+            "Combined system output": "Approximately 121 hp",
+            "Fuel consumption": "Approximately 4.3 L/100 km (market-dependent)",
+            "Acceleration": "0-100 km/h in approximately 9.9 seconds",
+            "Dimensions (L x W x H)": "4,460 x 1,825 x 1,620 mm",
+            "Wheelbase": "2,640 mm",
+            "Specification basis": "General 2024 1.8 Hybrid specification; verify local-market trim",
+        },
+    },
+    {
+        "brand": "Toyota",
+        "model": "RAV4",
+        "year": 2024,
+        "trim": "2.5 Hybrid AWD",
+        "category": "SUV",
+        "powertrain": "Hybrid",
+        "availability": "available",
+        "description": (
+            "2024 Toyota RAV4 2.5 Hybrid AWD. Output, fuel consumption and "
+            "equipment vary by market and trim."
+        ),
+        "specifications": {
+            "Body style / doors": "SUV / 5 doors",
+            "Seating / layout": "5 / 2+3",
+            "Powertrain": "2.5-litre petrol hybrid; all-wheel drive",
+            "Combined system output": "Approximately 218 hp",
+            "Fuel consumption": "Approximately 5.8 L/100 km (market-dependent)",
+            "Acceleration": "0-100 km/h in approximately 8.1 seconds",
+            "Dimensions (L x W x H)": "4,600 x 1,855 x 1,685 mm",
+            "Wheelbase": "2,690 mm",
+            "Specification basis": "General 2024 2.5 Hybrid AWD specification; verify local-market trim",
+        },
+    },
+    {
+        "brand": "Toyota",
+        "model": "Hilux",
+        "year": 2024,
+        "trim": "2.8 Diesel",
+        "category": "Pickup",
+        "powertrain": "Diesel",
+        "availability": "available",
+        "description": (
+            "2024 Toyota Hilux 2.8-litre diesel pickup. Confirm cab style, "
+            "transmission, drivetrain and equipment for the local market."
+        ),
+        "specifications": {
+            "Body style": "Pickup",
+            "Seating": "2-5 depending on cab",
+            "Engine": "2.8-litre turbo-diesel four-cylinder",
+            "Peak engine power / torque": "150 kW (201 hp) / 500 Nm",
+            "Transmission / drive": "Automatic; selectable four-wheel drive (configuration-dependent)",
+            "Fuel consumption": "Approximately 7.1-8.2 L/100 km (market-dependent)",
+            "Fuel tank": "80 L",
+            "Dimensions (L x W x H)": "5,325 x 1,855 x 1,815 mm",
+            "Wheelbase": "3,085 mm",
+            "Specification basis": "General 2024 2.8 Diesel specification; verify local cab and drivetrain",
+        },
+    },
+    {
+        "brand": "Toyota",
+        "model": "Camry",
+        "year": 2025,
+        "trim": "2.5 Petrol",
+        "category": "Sedan",
+        "powertrain": "Petrol",
+        "availability": "available",
+        "description": (
+            "2025 Toyota Camry 2.5-litre petrol sedan. Confirm local-market trim, "
+            "transmission and equipment."
+        ),
+        "specifications": {
+            "Body style / doors": "Sedan / 4 doors",
+            "Seating / layout": "5 / 2+3",
+            "Engine": "2.5-litre naturally aspirated four-cylinder",
+            "Peak engine power / torque": "206 hp / 250 Nm",
+            "Transmission / drive": "Automatic; front-wheel drive",
+            "Fuel consumption": "Approximately 7.0 L/100 km (market-dependent)",
+            "Acceleration": "0-100 km/h in approximately 8.0 seconds",
+            "Dimensions (L x W x H)": "4,910 x 1,840 x 1,445 mm",
+            "Wheelbase": "2,825 mm",
+            "Specification basis": "General 2025 2.5 Petrol specification; verify local-market trim",
+        },
+    },
 ]
 
 VEHICLE_PHOTOS = {
@@ -313,6 +462,48 @@ VEHICLE_PHOTOS = {
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
         "previous_image": "/static/images/vehicles/deepal-s07.jpg",
         "previous_source": "https://commons.wikimedia.org/wiki/File:Deepal_S07_IAA_2025_DSC_1897.jpg",
+    },
+    ("BYD", "Seal"): {
+        "image": "/static/images/vehicles/byd-seal.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2022_BYD_Seal.jpg",
+        "credit": "User3204; CC BY-SA 4.0",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    ("Zeekr", "7X"): {
+        "image": "/static/images/vehicles/zeekr-7x.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zeekr_7X_005_(cropped).jpg",
+        "credit": "JustAnotherCarDesigner; CC0 1.0 (attribution not required)",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+    ("Toyota", "Corolla Cross"): {
+        "image": "/static/images/vehicles/toyota-corolla-cross.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Corolla_Cross_XLE_4WD_in_Wind_Chill_Pearl,_front_left.jpg",
+        "credit": "Mr.choppers; CC BY-SA 3.0 / GFDL",
+        "license": "CC BY-SA 3.0 / GFDL",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
+    ("Toyota", "RAV4"): {
+        "image": "/static/images/vehicles/toyota-rav4.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2024_Toyota_RAV4_Prime_XSE_Premium_in_Silver_Sky_with_Midnight_Black_roof,_front_left.jpg",
+        "credit": "Mr.choppers; CC BY-SA 4.0",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    ("Toyota", "Hilux"): {
+        "image": "/static/images/vehicles/toyota-hilux.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg",
+        "credit": "Vauxford; CC BY-SA 4.0",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    ("Toyota", "Camry"): {
+        "image": "/static/images/vehicles/toyota-camry.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_(ASV70R)_Ascent_sedan_(2018-08-27)_01.jpg",
+        "credit": "EurovisionNim; CC BY-SA 4.0",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     },
 }
 
@@ -527,7 +718,14 @@ VEHICLE_GALLERIES = {
 
 
 def ensure_starter_inventory(db: Session) -> None:
+    existing_brands = {brand.name for brand in db.query(Brand).all()}
     changed = False
+    powertrain_categories = {
+        "Battery electric (BEV)": "Electric",
+        "Battery electric / range-extended (trim-dependent)": "Hybrid",
+        "Plug-in hybrid (PHEV)": "Hybrid",
+        "Range-extended electric (EREV)": "Hybrid",
+    }
     for data in STARTER_VEHICLES:
         identity = (
             Vehicle.brand == data["brand"],
@@ -535,10 +733,18 @@ def ensure_starter_inventory(db: Session) -> None:
             Vehicle.year == data["year"],
             Vehicle.trim == data["trim"],
         )
-        photo = VEHICLE_PHOTOS[(data["brand"], data["model"])]
-        gallery = VEHICLE_GALLERIES[(data["brand"], data["model"])]
+        photo = VEHICLE_PHOTOS.get((data["brand"], data["model"]))
+        gallery = VEHICLE_GALLERIES.get((data["brand"], data["model"]), [])
         vehicle = db.query(Vehicle).filter(*identity).first()
         if vehicle:
+            normalized_powertrain = powertrain_categories.get(
+                vehicle.powertrain, vehicle.powertrain
+            )
+            if normalized_powertrain != vehicle.powertrain:
+                vehicle.powertrain = normalized_powertrain
+                changed = True
+            if not photo:
+                continue
             specs = dict(vehicle.specifications or {})
             previous_image = photo.get("previous_image")
             previous_source = photo.get("previous_source")
@@ -558,13 +764,11 @@ def ensure_starter_inventory(db: Session) -> None:
                 )
                 vehicle.specifications = specs
                 changed = True
-            elif (
-                vehicle.image == photo["image"]
-                and specs.get("Image source") == photo["source"]
-            ):
+            elif vehicle.image == photo["image"]:
                 metadata_changed = False
-                for key in ("credit", "license", "license_url"):
+                for key in ("source", "credit", "license", "license_url"):
                     spec_key = {
+                        "source": "Image source",
                         "credit": "Image attribution",
                         "license": "Image license",
                         "license_url": "Image license URL",
@@ -614,17 +818,19 @@ def ensure_starter_inventory(db: Session) -> None:
                 changed = True
             continue
 
-        if db.query(Brand.id).filter(Brand.name == data["brand"]).first() is None:
+        if data["brand"] not in existing_brands:
             db.add(Brand(name=data["brand"]))
+            existing_brands.add(data["brand"])
         specs = dict(data["specifications"])
-        specs.update(
-            {
-                "Image source": photo["source"],
-                "Image attribution": photo["credit"],
-                "Image license": photo["license"],
-                "Image license URL": photo["license_url"],
-            }
-        )
+        if photo:
+            specs.update(
+                {
+                    "Image source": photo["source"],
+                    "Image attribution": photo["credit"],
+                    "Image license": photo["license"],
+                    "Image license URL": photo["license_url"],
+                }
+            )
         vehicle_data = dict(data)
         vehicle_data["specifications"] = specs
         db.add(
@@ -632,7 +838,7 @@ def ensure_starter_inventory(db: Session) -> None:
                 **vehicle_data,
                 currency="GHS",
                 featured=True,
-                image=photo["image"],
+                image=photo["image"] if photo else None,
                 images=gallery,
             )
         )

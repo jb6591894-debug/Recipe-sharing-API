@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Compare Vehicles | {{ company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Side-by-side decisions</p><h1>Compare vehicles</h1></div></section>
+<section class="section comparison-section">
+  <div class="container">
+    <form class="comparison-picker" action="/compare" method="get">
+      <div class="comparison-picker-heading">
+        <div><p class="eyebrow">Choose your shortlist</p><h2>Select 2–3 vehicles</h2></div>
+        <button class="btn btn-dark" type="submit">Compare Selected</button>
+      </div>
+      <p id="comparisonNotice" class="comparison-notice" aria-live="polite"></p>
+      <div class="comparison-options">
+        {% for vehicle in vehicles %}
+        <label class="comparison-option">
+          <input type="checkbox" name="ids" value="{{ vehicle.id }}" data-comparison-checkbox {% if vehicle.id in selected_ids %}checked{% endif %}>
+          <span>
+            <strong>{{ vehicle.brand }} {{ vehicle.model }}</strong>
+            <small>{{ vehicle.trim or 'Standard trim' }} · {{ vehicle.year or 'Year not specified' }}</small>
+          </span>
+        </label>
+        {% endfor %}
+      </div>
+    </form>
+
+    {% if selected_vehicles|length >= 2 %}
+    <div class="comparison-table-wrap">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Specification</th>
+            {% for vehicle in selected_vehicles %}
+            <th>
+              {% if vehicle.image %}<img src="{{ vehicle.image }}" alt="{{ vehicle.brand }} {{ vehicle.model }}">{% endif %}
+              <a href="/vehicles/{{ vehicle.id }}">{{ vehicle.brand }} {{ vehicle.model }}</a>
+              <small>{{ vehicle.trim or 'Standard trim' }}</small>
+            </th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for label, values in comparison_rows %}
+          <tr><th>{{ label }}</th>{% for value in values %}<td>{{ value }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state comparison-empty">
+      <h3>Select at least two vehicles</h3>
+      <p>Use the checklist above to choose 2–3 vehicles, then select Compare Selected.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

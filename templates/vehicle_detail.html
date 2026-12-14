@@ -16,20 +16,12 @@
           {% set image_src = image.get('src') if image is mapping else image %}
           {% set image_view = image.get('view', 'Vehicle view') if image is mapping else 'Vehicle view' %}
           {% set image_alt = image.get('alt', vehicle.brand ~ ' ' ~ vehicle.model ~ ' view') if image is mapping else vehicle.brand ~ ' ' ~ vehicle.model ~ ' view' %}
-          {% set image_source = image.get('source', '') if image is mapping else '' %}
-          {% set image_credit = image.get('credit', '') if image is mapping else '' %}
-          {% set image_license = image.get('license', '') if image is mapping else '' %}
-          {% set image_license_url = image.get('license_url', '') if image is mapping else '' %}
         <button
           class="thumb"
           type="button"
           data-image="{{ image_src }}"
           data-alt="{{ image_alt }}"
           data-view="{{ image_view }}"
-          data-source="{{ image_source }}"
-          data-credit="{{ image_credit }}"
-          data-license="{{ image_license }}"
-          data-license-url="{{ image_license_url }}"
           aria-label="Show {{ image_view }}"
           aria-pressed="false">
           <img src="{{ image_src }}" alt="" loading="lazy">
@@ -50,12 +42,6 @@
       {% endif %}
 
       <p id="galleryCaption" class="gallery-caption" aria-live="polite">Select a photo view to preview it.</p>
-      <p id="photoCredit" class="photo-credit" {% if not vehicle.specifications.get('Image source') or vehicle.specifications.get('Image license') == 'CC0 1.0' %}hidden{% endif %}>
-        Photo:
-        <a id="photoCreditSource" href="{{ vehicle.specifications.get('Image source', '') }}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
-        · <span id="photoCreditAttribution">{{ vehicle.specifications.get('Image attribution', '') }}</span>
-        · <a id="photoCreditLicense" href="{{ vehicle.specifications.get('Image license URL', '') }}" target="_blank" rel="noopener noreferrer">{{ vehicle.specifications.get('Image license', '') }}</a>
-      </p>
     </div>
 
     <div class="detail-summary">
@@ -75,6 +61,7 @@
       <p>{{ vehicle.description or 'Detailed vehicle description not published yet.' }}</p>
       <div class="detail-actions">
         <a class="btn btn-primary" href="/contact?vehicle={{ vehicle.brand }} {{ vehicle.model }}">Enquire Now</a>
+        <a class="btn btn-soft" href="/compare?ids={{ vehicle.id }}">Compare This Vehicle</a>
         {% if whatsapp %}<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/{{ whatsapp|replace('+','')|replace(' ','')|replace('-','') }}?text={{ ('Hello, I am interested in the ' ~ vehicle.brand ~ ' ' ~ vehicle.model ~ ' (' ~ (vehicle.year|string) ~ ').')|urlencode }}">WhatsApp Enquiry</a>{% endif %}
         <a class="btn btn-soft" href="/request?vehicle={{ vehicle.brand }} {{ vehicle.model }}">Place an Order</a>
       </div>

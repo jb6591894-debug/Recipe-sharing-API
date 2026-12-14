@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Optional
 from urllib.parse import quote
 
-from fastapi import Depends, FastAPI, Form, HTTPException, Request, UploadFile, File
+from fastapi import Depends, FastAPI, Form, HTTPException, Query, Request, UploadFile, File
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -148,6 +148,60 @@ def vehicle_highlights(vehicle: Vehicle) -> list:
         highlights.append(("Seats", seating))
 
     return highlights
+
+
+def vehicle_comparison_rows(vehicles: list[Vehicle]) -> list:
+    rows = [
+        ("Year", [str(vehicle.year) if vehicle.year else "Not specified" for vehicle in vehicles]),
+        ("Category", [vehicle.category or "Not specified" for vehicle in vehicles]),
+        ("Powertrain", [vehicle.powertrain or "Not specified" for vehicle in vehicles]),
+        ("Availability", [vehicle.availability.replace("_", " ").title() for vehicle in vehicles]),
+        (
+            "Price",
+            [
+                f"{vehicle.currency or 'GHS'} {vehicle.price:,.0f}"
+                if vehicle.price
+                else "Contact for Price"
+                for vehicle in vehicles
+            ],
+        ),
+    ]
+
+    highlights = [dict(vehicle_highlights(vehicle)) for vehicle in vehicles]
+    range_keys = ("Range (CLTC)", "Electric range (WLTC)", "Electric range (CLTC)")
+    range_values = []
+    for vehicle_highlights_map in highlights:
+        range_values.append(
+            next(
+                (
+                    vehicle_highlights_map[key]
+                    for key in range_keys
+                    if vehicle_highlights_map.get(key)
+                ),
+                "—",
+            )
+        )
+    if any(value != "—" for value in range_values):
+        rows.append(("Range", range_values))
+
+    for label in ("Battery", "Motor / engine", "Drive / powertrain", "Seats"):
+        values = [vehicle_highlights_map.get(label, "—") for vehicle_highlights_map in highlights]
+        if any(value != "—" for value in values):
+            rows.append((label, values))
+
+    for key in (
+        "Acceleration / maximum speed",
+        "Combined system output",
+        "Fuel consumption",
+        "Dimensions (L x W x H)",
+        "Wheelbase",
+        "Fuel tank",
+    ):
+        values = [vehicle.specifications.get(key, "—") if vehicle.specifications else "—" for vehicle in vehicles]
+        if any(value != "—" for value in values):
+            rows.append((key, values))
+
+    return rows
 
 
 def hash_password(password: str) -> str:
@@ -296,6 +350,36 @@ def vehicles(
     ctx = public_context(db, request)
     ctx.update({"vehicles": items, "selected": {"brand": brand, "powertrain": powertrain, "category": category, "availability": availability, "q": q}})
     return templates.TemplateResponse("vehicles.html", ctx)
+
+
+@app.get("/compare", response_class=HTMLResponse)
+def compare(
+    request: Request,
+    ids: list[int] = Query(default=[]),
+    db: Session = Depends(get_db),
+):
+    all_vehicles = db.query(Vehicle).order_by(
+        Vehicle.featured.desc(), Vehicle.created_at.desc()
+    ).all()
+    selected_ids = list(dict.fromkeys(ids))[:3]
+    selected_vehicles = []
+    for vehicle_id in selected_ids:
+        vehicle = db.query(Vehicle).filter(Vehicle.id == vehicle_id).first()
+        if vehicle:
+            selected_vehicles.append(vehicle)
+
+    ctx = public_context(db, request)
+    ctx.update(
+        {
+            "vehicles": all_vehicles,
+            "selected_vehicles": selected_vehicles,
+            "selected_ids": [vehicle.id for vehicle in selected_vehicles],
+            "comparison_rows": vehicle_comparison_rows(selected_vehicles)
+            if len(selected_vehicles) >= 2
+            else [],
+        }
+    )
+    return templates.TemplateResponse("compare.html", ctx)
 
 
 @app.get("/vehicles/{vehicle_id}", response_class=HTMLResponse)

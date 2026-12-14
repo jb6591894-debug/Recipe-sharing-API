@@ -33,11 +33,13 @@ Set the WhatsApp number in `/admin` website settings using international format,
 
 The default database is `dealership.db`. `DATABASE_URL` can point to another SQLAlchemy-supported database. For PostgreSQL, install `psycopg[binary]` and use a PostgreSQL URL.
 
-On startup, the app adds the seven requested vehicle listings if they are not already present. The starter listings are marked Available except for the Nissan NX8, which is marked On Request; no prices are assumed. Listings include sourced vehicle photos, image credits, specification links, and China-market trim notes. Existing listings are not overwritten. Phone numbers in Website Settings can be entered one per line.
+On startup, the app adds the starter vehicle listings if they are not already present. The starter listings are marked Available except for the Nissan NX8, which is marked On Request; no prices are assumed. Listings include sourced vehicle photos when available, image credits, specification links, and market/trim notes. Existing listings are not overwritten. Phone numbers in Website Settings can be entered one per line.
 
 The default showroom address is Mallam Top Bread, Accra, Ghana; staff can change it under Website Settings.
 
 Vehicle detail galleries provide selectable front, side, and available interior photos. Source and license credits are shown when required by the image license; optional CC0 credits are hidden. Color-matched exterior views are used where verified photo sets are available. Interior photos are omitted when a model-matched, reusable image could not be verified; model-year or market differences are identified in the gallery captions. Inventory cards and detail summaries surface the sourced driving range, battery, motor/powertrain, and seating details alongside the complete specification table.
+
+The public `/compare` page lets customers select up to three vehicles and review their powertrain, range, battery, motor, seating, dimensions, and other key specifications side by side.
 
 ## Deploy to Render
 
