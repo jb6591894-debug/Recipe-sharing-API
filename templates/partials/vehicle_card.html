@@ -1,4 +1,4 @@
-<article class="vehicle-card">
+<article class="vehicle-card" data-reveal>
   <a class="vehicle-image" href="/vehicles/{{ vehicle.id }}">
     {% if vehicle.image %}<img src="{{ vehicle.image }}" alt="{{ vehicle.brand }} {{ vehicle.model }}" loading="lazy">{% else %}<div class="image-placeholder"><span>Vehicle image pending</span></div>{% endif %}
     <span class="status status-{{ vehicle.availability|lower|replace(' ','-') }}">{{ vehicle.availability|replace('_',' ')|title }}</span>

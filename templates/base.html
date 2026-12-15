@@ -8,9 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/css/style.css?v=zeekr-cover-user">
+  <link rel="stylesheet" href="/static/css/style.css?v=animated-menus1">
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="/" aria-label="{{ company_name }} home">
@@ -41,6 +42,7 @@
       <div><h3>Contact</h3><p>{{ address }}</p>{% for phone_number in phone_numbers %}<a href="tel:{{ phone_number|replace(' ','')|replace('-','')|replace('(','')|replace(')','') }}">{{ phone_number }}</a>{% endfor %}{% if company_email %}<a href="mailto:{{ company_email }}">{{ company_email }}</a>{% endif %}</div>
     </div>
   </footer>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
   <script src="/static/js/app.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <img class="hero-cover" src="/static/images/vehicles/zeekr-9x-cover-user.jpg" alt="Zeekr 9X vehicle">
   <div class="hero-overlay"></div>
   <div class="container hero-layout">
-    <div class="hero-content">
+    <div class="hero-content" data-reveal>
       <p class="eyebrow">Ghana's destination for premium mobility</p>
       <h1>Find the car that moves you.</h1>
       <p>{{ company_description }}</p>
@@ -14,10 +14,11 @@
       </div>
     </div>
   </div>
+  <a class="hero-scroll-cue" href="#inventory-search" aria-label="Scroll to vehicle search"><span></span>Discover</a>
   <span class="hero-cover-credit">Zeekr 9X</span>
 </section>
 
-<section class="search-strip">
+<section class="search-strip" id="inventory-search">
   <div class="container">
     <form action="/vehicles" method="get" class="quick-search">
       <input name="q" placeholder="Search brand or model">
@@ -27,9 +28,29 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section experience-section" aria-label="Showroom benefits">
+  <div class="container experience-grid">
+    <a class="experience-card" href="/vehicles" data-reveal>
+      <span class="experience-number">01</span>
+      <div><h2>Curated inventory</h2><p>Browse clear vehicle details, key specifications and availability in one place.</p></div>
+      <span class="experience-link">Explore vehicles →</span>
+    </a>
+    <a class="experience-card" href="/contact" data-reveal>
+      <span class="experience-number">02</span>
+      <div><h2>Simple enquiries</h2><p>Send a vehicle request or ask the team a question in just a few steps.</p></div>
+      <span class="experience-link">Contact the team →</span>
+    </a>
+    <a class="experience-card" href="/request" data-reveal>
+      <span class="experience-number">03</span>
+      <div><h2>Direct support</h2><p>Tell us exactly what you need and receive personal help finding the right vehicle.</p></div>
+      <span class="experience-link">Place an order →</span>
+    </a>
+  </div>
+</section>
+
+<section class="section featured-section">
   <div class="container">
-    <div class="section-heading"><div><p class="eyebrow">Curated selection</p><h2>Featured vehicles</h2></div><a class="text-link" href="/vehicles">View all vehicles →</a></div>
+    <div class="section-heading" data-reveal><div><p class="eyebrow">Curated selection</p><h2>Featured vehicles</h2></div><a class="text-link" href="/vehicles">View all vehicles →</a></div>
     {% if featured %}
     <div class="vehicle-grid">
       {% for vehicle in featured %}
@@ -44,7 +65,7 @@
 
 <section class="section category-section">
   <div class="container">
-    <div class="section-heading"><div><p class="eyebrow">Browse by category</p><h2>Choose your drive</h2></div></div>
+    <div class="section-heading" data-reveal><div><p class="eyebrow">Browse by category</p><h2>Choose your drive</h2></div></div>
     <div class="category-grid">
       <a href="/vehicles?powertrain=Electric"><span>EV</span><strong>Electric</strong></a>
       <a href="/vehicles?powertrain=Hybrid"><span>HEV</span><strong>Hybrid</strong></a>
@@ -58,8 +79,8 @@
 
 <section class="section about-band">
   <div class="container about-grid">
-    <div class="about-visual"><span>PREMIUM<br>MOBILITY</span></div>
-    <div><p class="eyebrow">Why {{ company_name }}</p><h2>Confidence at every kilometre.</h2><p>We make it easier to discover, compare and enquire about the right vehicle, with clear information and direct support from our team.</p><a class="btn btn-primary" href="/about">Discover Our Story</a></div>
+    <div class="about-visual" data-reveal><span>PREMIUM<br>MOBILITY</span></div>
+    <div data-reveal><p class="eyebrow">Why {{ company_name }}</p><h2>Confidence at every kilometre.</h2><p>We make it easier to discover, compare and enquire about the right vehicle, with clear information and direct support from our team.</p><a class="btn btn-primary" href="/about">Discover Our Story</a></div>
   </div>
 </section>
 
